@@ -59,6 +59,21 @@ pipeline {
             }
         }
 
+        stage('Install Dependencies') {
+    agent {
+        docker {
+            image 'node:20-slim'
+            // เพิ่ม args เพื่อให้มั่นใจว่ามันเห็นไฟล์ใน workspace
+            reuseNode true 
+        }
+    }
+    steps {
+        // ตรวจสอบก่อนว่าไฟล์มาจริงไหม
+        sh 'ls -lah' 
+        sh 'npm install'
+    }
+}
+
         // Stage 3: Build & Push Docker Image (Push latest เฉพาะ main)
         stage('Build & Push Docker Image') {
             when { expression { params.ACTION == 'Build & Deploy' } }
